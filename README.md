@@ -1,2 +1,49 @@
 # lesson-video
-Claude Code skill: turn a PowerPoint class deck into narrated teaching videos, one MP4 per chapter (HyperFrames + Kokoro).
+
+A [Claude Code](https://claude.com/claude-code) skill that turns a PowerPoint class deck (`.pptx`) into narrated teaching videos, one MP4 per chapter.
+
+Each chapter gets animated diagrams, worked examples, "check yourself" questions, exam-style questions with mark schemes, a common-mistakes scene and a revision summary. Narration is local AI voice (Kokoro), with burned-in captions plus an `.srt` file. Videos are rendered with [HyperFrames](https://github.com/heygen-com/hyperframes).
+
+It also checks the science: every number in the deck's examples and quizzes is recomputed, and slide errors are listed in `ERRATA.md` and taught correctly.
+
+## Install
+
+Copy this folder into your Claude Code skills folder:
+
+```
+git clone https://github.com/akramkaros23-cloud/lesson-video ~/.claude/skills/lesson-video
+```
+
+Then start a new Claude Code session and type `/lesson-video`, or just give Claude a `.pptx` and ask for lesson videos.
+
+## Requirements
+
+- Windows with Microsoft PowerPoint (slide images are exported through COM)
+- Python 3 with `python-pptx` and Pillow
+- Node 22+ and ffmpeg on PATH
+- The HyperFrames Claude Code plugin
+- A Kokoro voice: from [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) in `~/lemo-opuscar` if present, otherwise `hyperframes tts`
+
+## What's inside
+
+| File | What it does |
+|------|--------------|
+| `SKILL.md` | The instructions Claude follows: workflow, how to teach each chapter, narration and visual rules |
+| `references/lesson-schema.md` | The JSON format for `course.json` and each chapter file |
+| `scripts/extract.py` | Exports slide images (1920×1080) and `slides.json` (text, notes, picture count) |
+| `scripts/build.py` | Voices each beat (cached), builds the HyperFrames project, writes subtitles, renders and checks the MP4 (loudness, black frames, optional Whisper transcript check) |
+
+## Output
+
+```
+<project>/
+  out/<chapter>.mp4 .srt   the videos
+  ERRATA.md                slide errors found
+  build/<chapter>/         editable HyperFrames project per chapter
+```
+
+A 4-minute chapter takes roughly 10-20 minutes to render.
+
+## License
+
+MIT
