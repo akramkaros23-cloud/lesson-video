@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pdf-whole-file-by-default
+expected_outcome: |
+  With no range named, extracts all 9 pages without asking whether the whole file is wanted.
+context:
+  scaffold_script: place-files.sh

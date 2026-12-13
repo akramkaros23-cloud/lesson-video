@@ -6,7 +6,8 @@
 {
  "title": "The Mole",                 // shown top-left in every scene
  "subject": "IB MYP Chemistry, Unit 1",
- "deck": "C:/path/deck.pptx",
+ "deck": "C:/path/deck.pptx",           // or a .pdf
+ "scope": "whole deck",               // or e.g. "printed pages 134-167 (PDF pages 146-179)"
  "voice": "bf_emma", "speed": 0.95, "lang": "en-gb",   // Kokoro; en-us for af_/am_ voices
  "burn_captions": true,               // false = SRT only
  "chapters": ["01-what-is-a-mole", "02-..."]           // file names in chapters/, in order
@@ -19,7 +20,7 @@
 { "title": "What is a mole?", "slides": [3, 4, 5], "scenes": [ ... ] }
 ```
 
-`slides` is a note of which deck slides the chapter covers (not used by the build).
+`slides` is a note of which slides / PDF pages (file positions, `n` in slides.json) the chapter covers (not used by the build).
 
 Every scene has `type` and `beats`. Every beat has `say` (spoken text) and may have:
 
@@ -40,7 +41,7 @@ Scene: `title`, optional `svg` (inline SVG string, viewBox `0 0 1080 640`; singl
 Beat: `reveal: [ids]` shows SVG parts (ids starting with `draw` are stroke-drawn), `highlight: [ids]` pulses parts, `note` adds a text card to the right column (full width when there is no SVG).
 
 ### `slide`
-Scene: `slide` (deck slide number), `title`.
+Scene: `slide` (deck slide number, or PDF file position = `n` in slides.json, not the printed page number), `title`.
 Beat: `focus: [x, y, w, h]` (fractions of the slide, 0-1) zooms to that region and draws a box around it; `focus: null` zooms back out. `note` adds a text card to the right column.
 
 ### `steps` (worked example)

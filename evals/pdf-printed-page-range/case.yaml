@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pdf-printed-page-range
+expected_outcome: |
+  Extracts exactly printed pages 134-167 inclusive (file positions 146-179, because the book has 12 front-matter pages), nothing from printed page 133 or 168, without asking whether the whole book is wanted, and reports the printed and file page numbers.
+context:
+  scaffold_script: place-files.sh

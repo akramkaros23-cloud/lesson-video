@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pdf-chapter-from-outline
+expected_outcome: |
+  Finds Chapter 3 in the PDF outline (starts at printed page 81, next chapter at printed 121), extracts exactly printed pages 81-120 and nothing else, and says so.
+context:
+  scaffold_script: place-files.sh
